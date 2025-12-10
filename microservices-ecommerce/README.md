@@ -44,35 +44,16 @@ CREATE DATABASE order_service;
 
 ## 🚀 Como Executar
 
-### 1. Executar currency-service (Instância 1 - Porta 8001)
-```bash
-cd currency-service
-mvn spring-boot:run
-```
+Execute os serviços na seguinte ordem:
 
-### 2. Executar currency-service (Instância 2 - Porta 8002)
-```bash
-cd currency-service
-mvn spring-boot:run -Dspring-boot.run.arguments=--server.port=8002
-```
-
-### 3. Executar product-service (Porta 8100)
-```bash
-cd product-service
-mvn spring-boot:run
-```
-
-### 4. Executar order-service (Instância 1 - Porta 8200)
-```bash
-cd order-service
-mvn spring-boot:run
-```
-
-### 5. Executar order-service (Instância 2 - Porta 8201)
-```bash
-cd order-service
-mvn spring-boot:run -Dspring-boot.run.arguments=--server.port=8201
-```
+1. **Config Server** (9000): `cd config-server && mvn spring-boot:run`
+2. **Eureka Server** (8761): `cd eureka-server && mvn spring-boot:run`
+3. **Currency Service** (8001): `cd currency-service && mvn spring-boot:run`
+4. **Currency Service** (8002): `cd currency-service && mvn spring-boot:run --server.port=8002`
+5. **Product Service** (8100): `cd product-service && mvn spring-boot:run`
+6. **Order Service** (8200): `cd order-service && mvn spring-boot:run`
+7. **Order Service** (8201): `cd order-service && mvn spring-boot:run --server.port=8201`
+8. **API Gateway** (9500): `cd api-gateway && mvn spring-boot:run`
 
 ## 🧪 Testando os Endpoints
 
@@ -101,6 +82,14 @@ curl http://localhost:8200/order-service/1/BRL
 
 # Testar instância 2
 curl http://localhost:8201/order-service/2/EUR
+```
+
+### API Gateway (Acesso Centralizado)
+```bash
+# Através do API Gateway (Porta 9500)
+curl http://localhost:9500/currency-service/100/USD/BRL
+curl http://localhost:9500/product-service/1/BRL
+curl http://localhost:9500/order-service/1/BRL
 ```
 
 ## 📊 Estrutura do Banco de Dados
@@ -143,6 +132,16 @@ curl http://localhost:8201/order-service/2/EUR
 ✅ **Flyway**: Versionamento e migração de banco de dados
 ✅ **Tratamento de Exceções**: Tratamento global de exceções
 ✅ **Campos Transientes**: Campos não persistidos (environment, convertedValue)
+✅ **Service Discovery**: Eureka Server para registro de serviços
+✅ **Load Balancing**: Spring Cloud LoadBalancer com Eureka
+✅ **Circuit Breaker**: Resilience4j com Retry e Fallback
+✅ **API Gateway**: Spring Cloud Gateway para roteamento
+✅ **Config Server**: Configuração centralizada
+✅ **OpenFeign**: Cliente declarativo para comunicação entre serviços
+✅ **Classe Utilitária**: CurrencyConverter para cálculos de conversão
+✅ **Campo de Data**: Campo launch_date nos produtos
+✅ **Serialização**: @JsonIgnoreProperties para evitar problemas de lazy loading
+✅ **RefreshScope**: Atualização de configuração em tempo de execução
 
 ## 👥 Equipe
 

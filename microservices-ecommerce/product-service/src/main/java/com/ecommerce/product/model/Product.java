@@ -1,10 +1,13 @@
 package com.ecommerce.product.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
+import java.util.Date;
 
 @Entity
 @Table(name = "tb_product")
+@JsonIgnoreProperties("hibernateLazyInitializer")
 public class Product {
     
     @Id
@@ -23,6 +26,10 @@ public class Product {
     @Column(nullable = false)
     private Integer stock;
     
+    @Temporal(TemporalType.DATE)
+    @Column(name = "launch_date")
+    private Date launchDate;
+    
     @Transient
     private String currency;
     
@@ -31,12 +38,13 @@ public class Product {
     
     public Product() {}
     
-    public Product(Long id, String name, String category, BigDecimal price, Integer stock, String currency, String environment) {
+    public Product(Long id, String name, String category, BigDecimal price, Integer stock, Date launchDate, String currency, String environment) {
         this.id = id;
         this.name = name;
         this.category = category;
         this.price = price;
         this.stock = stock;
+        this.launchDate = launchDate;
         this.currency = currency;
         this.environment = environment;
     }
@@ -95,5 +103,13 @@ public class Product {
     
     public void setEnvironment(String environment) {
         this.environment = environment;
+    }
+    
+    public Date getLaunchDate() {
+        return launchDate;
+    }
+    
+    public void setLaunchDate(Date launchDate) {
+        this.launchDate = launchDate;
     }
 }
